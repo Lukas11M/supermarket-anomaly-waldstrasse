@@ -916,7 +916,7 @@
     const bob=inWorld && !focusMode ? Math.sin(fpWalk*10)*(prefs.calm?.008:.035)*fpStride : 0;
     const lying=inWorld && f.phase==="sleep" ? clamp((now-fpSleepStart)/1700,0,1) : 0;
     const kick=prefs.shake ? Math.max(0,1-(now-fpActionAt)/300)*Math.sin(now*.04)*(prefs.calm ? .003 : .012) : 0;
-    fpView=inWorld ? fpBasis(f.x,1.58+bob-lying*.72,f.z,f.yaw+kick,f.pitch) : fpBasis(11.5,4.2,-29.5,Math.atan2(-7.5,-21.5),innerWidth<800?-.27:-.12);
+    fpView=inWorld ? fpBasis(f.x,1.58+bob-lying*.72,f.z,f.yaw+kick,f.pitch) : fpBasis(0,4.2,-28.5,Math.atan2(3,-22.5),innerWidth<800?-.27:-.12);
     if (inWorld && focusMode) fpView=fpFocusView(now);
     if (inWorld && cine) fpView=fpCineView(now);
     const key=(f ? [state.upgrades.join(","),f.door,f.innerDoor,f.badge,f.shelves.join(","),JSON.stringify(f.boxes)].join("|") : "lobby");
