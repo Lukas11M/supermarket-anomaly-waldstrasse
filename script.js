@@ -667,7 +667,7 @@
       }
     }
   }
-  function fpExterior() {
+  function fpExterior() { box(0,4.2,0,14.4,.22,12.4,"#414b3c"); box(-.5,3.52,-6.20,7.2,.60,.25,"#4c5440"); box(-.5,3.35,-6.43,3.5,.12,.86,"#746b4c"); for (const x of [-5.25,3.9]) { box(x,1.18,-6.17,2.55,2.03,.22,"#525b43"); face([[x-1.13,1.37,-6.30],[x+1.13,1.37,-6.30],[x+1.13,3.02,-6.30],[x-1.13,3.02,-6.30]],"#8b8055"); box(x,1.38,-6.33,.055,1.65,.06,"#555b42"); box(x,2.15,-6.33,2.25,.055,.06,"#555b42"); } face([[-45,-.18,-6],[45,-.18,-6],[45,-.18,38],[-45,-.18,38]],"#414f3b"); for (let i=0;i<22;i++) { const x=-44+i*4,h=5+hash(i+81)*7; face([[x,-.15,30],[x+4,-.15,30],[x+2,h,33]],shade("#53634e",.82+hash(i)*.22)); } for (let i=0;i<65;i++) { const x=(hash(i*9+45)*2-1)*32,z=14+hash(i*17+72)*13; fpTree(x,z,.85+hash(i+145)*1.1,i%4); } for (let i=0;i<12;i++) { const a=i*Math.PI/6,b=(i+1)*Math.PI/6; face([[-11,12,36],[-11+Math.cos(a)*2.8,12+Math.sin(a)*2.8,36],[-11+Math.cos(b)*2.8,12+Math.sin(b)*2.8,36]],i%3?"#d3b9ab":"#b9a2c2"); } for (let i=0;i<55;i++) { const x=(hash(i*13+1)*2-1)*40,y=7+hash(i*19+5)*15,z=37; face([[x-.04,y,z],[x,y+.10,z],[x+.04,y,z],[x,y-.10,z]],"#c9b9cf"); }
     // Road, verges and a winding forest corridor.
     face([[-38,-.16,-6],[38,-.16,-6],[38,-.16,-45],[-38,-.16,-45]],"#47533b");
     // Exterior canopy and fascia above the supermarket entrance.
@@ -916,7 +916,7 @@
     const bob=inWorld && !focusMode ? Math.sin(fpWalk*10)*(prefs.calm?.008:.035)*fpStride : 0;
     const lying=inWorld && f.phase==="sleep" ? clamp((now-fpSleepStart)/1700,0,1) : 0;
     const kick=prefs.shake ? Math.max(0,1-(now-fpActionAt)/300)*Math.sin(now*.04)*(prefs.calm ? .003 : .012) : 0;
-    fpView=inWorld ? fpBasis(f.x,1.58+bob-lying*.72,f.z,f.yaw+kick,f.pitch) : fpBasis(-6,4.1,-22,Math.atan2(10,-16),-.12);
+    fpView=inWorld ? fpBasis(f.x,1.58+bob-lying*.72,f.z,f.yaw+kick,f.pitch) : fpBasis(11.5,4.2,-29.5,Math.atan2(-7.5,-21.5),innerWidth<800?-.27:-.12);
     if (inWorld && focusMode) fpView=fpFocusView(now);
     if (inWorld && cine) fpView=fpCineView(now);
     const key=(f ? [state.upgrades.join(","),f.door,f.innerDoor,f.badge,f.shelves.join(","),JSON.stringify(f.boxes)].join("|") : "lobby");
